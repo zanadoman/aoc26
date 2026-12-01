@@ -5,7 +5,7 @@
 
 #include <stdio.h>
 
-void AOC_hello_world()
+void AOC_hello_world(void)
 {
 	puts("hello, world");
 }
