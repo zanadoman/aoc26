@@ -7,8 +7,6 @@
 
 #include "aoc.h"
 
-#define countof(x) (sizeof(x) / sizeof(*(x)))
-
 static const size_t INPUT[] = {
 	404, 369, 631, 928, 766, 160, 488, 792, 537, 425, 610, 315, 169,
 	907, 959, 125, 429, 713, 737, 842, 595, 863, 862, 336, 142, 735,
@@ -170,7 +168,7 @@ static size_t part1(void)
 {
 	size_t max_num = 0;
 
-	for (size_t i = 0; i != countof(INPUT); ++i) {
+	for (size_t i = 0; i != AOC_countof(INPUT); ++i) {
 		if (max_num < INPUT[i]) {
 			max_num = INPUT[i];
 		}
@@ -179,16 +177,16 @@ static size_t part1(void)
 	size_t counts[++max_num];
 	memset(counts, 0, sizeof(counts));
 
-	for (size_t i = 0; i != countof(INPUT); ++i) {
+	for (size_t i = 0; i != AOC_countof(INPUT); ++i) {
 		++counts[INPUT[i]];
 	}
 
 	size_t common[3] = { 0 };
 
-	for (size_t i = 0; i != countof(counts); ++i) {
+	for (size_t i = 0; i != AOC_countof(counts); ++i) {
 		size_t min_j = 0;
 
-		for (size_t j = 1; j != countof(common); ++j) {
+		for (size_t j = 1; j != AOC_countof(common); ++j) {
 			if (counts[common[j]] < counts[common[min_j]]) {
 				min_j = j;
 			}
@@ -201,7 +199,7 @@ static size_t part1(void)
 
 	size_t product = 1;
 
-	for (size_t i = 0; i != countof(common); ++i) {
+	for (size_t i = 0; i != AOC_countof(common); ++i) {
 		product *= common[i];
 	}
 
@@ -212,7 +210,7 @@ static size_t part2(void)
 {
 	size_t max_num = 0;
 
-	for (size_t i = 0; i != countof(INPUT); ++i) {
+	for (size_t i = 0; i != AOC_countof(INPUT); ++i) {
 		if (max_num < INPUT[i]) {
 			max_num = INPUT[i];
 		}
@@ -221,13 +219,13 @@ static size_t part2(void)
 	size_t counts[++max_num];
 	memset(counts, 0, sizeof(counts));
 
-	for (size_t i = 0; i != countof(INPUT); ++i) {
+	for (size_t i = 0; i != AOC_countof(INPUT); ++i) {
 		++counts[INPUT[i]];
 	}
 
 	size_t max_count = 0;
 
-	for (size_t i = 0; i != countof(counts); ++i) {
+	for (size_t i = 0; i != AOC_countof(counts); ++i) {
 		if (counts[max_count] < counts[i]) {
 			max_count = i;
 		}
@@ -235,18 +233,18 @@ static size_t part2(void)
 
 	size_t common[3] = { 0 };
 
-	for (size_t i = 0; i != countof(common); ++i) {
+	for (size_t i = 0; i != AOC_countof(common); ++i) {
 		common[i] = max_count;
 	}
 
-	for (size_t i = 0; i != countof(counts); ++i) {
+	for (size_t i = 0; i != AOC_countof(counts); ++i) {
 		if (!counts[i]) {
 			continue;
 		}
 
 		size_t min_j = 0;
 
-		for (size_t j = 1; j != countof(common); ++j) {
+		for (size_t j = 1; j != AOC_countof(common); ++j) {
 			if (counts[common[min_j]] < counts[common[j]]) {
 				min_j = j;
 			}
@@ -259,7 +257,7 @@ static size_t part2(void)
 
 	size_t product = 1;
 
-	for (size_t i = 0; i != countof(common); ++i) {
+	for (size_t i = 0; i != AOC_countof(common); ++i) {
 		product *= common[i];
 	}
 
